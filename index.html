@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💙</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      /* Changed to blue romantic gradient */
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #fbc2eb 100%);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      color: white;
+      text-shadow: 0 0 35px rgba(59, 130, 246, 0.8);
+      margin-bottom: 1.5rem;
+      animation: float 7s ease-in-out infinite;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .heart-word {
+      color: #fff;
+      display: inline-block;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    .question {
+      font-size: clamp(1.9rem, 6vw, 3.8rem);
+      color: white;
+      margin: 1.5rem 0 2.5rem;
+      text-align: center;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      font-size: 1.4rem;
+      padding: 1rem 2.8rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: #3b82f6;          /* blue */
+      color: white;
+    }
+
+    .yes:hover {
+      background: #60a5fa;
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 15px 35px rgba(59, 130, 246, 0.5);
+    }
+
+    .no {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .no:hover {
+      background: #94a3b8;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .floating-hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: rise linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-20px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.15); }
+    }
+
+    @media (max-width: 500px) {
+      .buttons {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .btn {
+        font-size: 1.3rem;
+        padding: 0.9rem 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="hearts"></div>
+
+  <div class="container">
+    <h1>Hey My Nepo Queen<span class="heart-word">💙</span></h1>
+    
+    <div class="question">
+      Will you be my Valentine?<br>this year… and every year after? 💗
+    </div>
+
+    <div class="buttons">
+      <button class="btn yes" onclick="yesClicked()">Yes! 💖</button>
+      <button class="btn no" id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts (kept some pink ones too for romance)
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["💙","💗","💕","💖","❤️","✨","💞"][Math.floor(Math.random()*7)];
+      
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 8 + 9) + "s";
+      heart.style.fontSize = (Math.random() * 1.2 + 1) + "rem";
+      heart.style.opacity = Math.random() * 0.5 + 0.4;
+      
+      document.getElementById("hearts").appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 15000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Button interactions
+    function yesClicked() {
+      alert("You said YES!!! 🥹💙\nI'm the happiest guy right now 😭💕");
+    }
+
+    // Moving "No" button
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 80);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    });
+  </script>
+
+</body>
+</html>
